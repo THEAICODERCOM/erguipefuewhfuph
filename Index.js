@@ -615,7 +615,7 @@ client.on(Events.InteractionCreate, async interaction => {
     try {
         if (commandName === 'chessquiz') {
             const active = await getActiveQuestion(user.id);
-            const timeLimitMs = 20 * 1000;
+            const timeLimitMs = 60 * 1000;
             if (active) {
                 const elapsed = Date.now() - active.askedAt;
                 if (elapsed > timeLimitMs) {
@@ -629,7 +629,7 @@ client.on(Events.InteractionCreate, async interaction => {
                 }
             }
             const row = await getCooldown(user.id);
-            const cooldownTime = 10 * 60 * 1000;
+            const cooldownTime = 5 * 60 * 1000;
             if (row && (Date.now() - row.lastUsed < cooldownTime)) {
                 const diff = cooldownTime - (Date.now() - row.lastUsed);
                 const h = Math.floor(diff / 3600000);
